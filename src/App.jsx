@@ -1,39 +1,24 @@
-import { createBrowserRouter, RouterProvider, ScrollRestoration } from 'react-router-dom'
-
-import Layout      from './components/Layout'
-import Home        from './pages/Home'
-import Menu        from './pages/Menu'
-import Histoire    from './pages/Histoire'
-import Galerie     from './pages/Galerie'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import Layout from './components/Layout'
+import Home from './pages/Home'
+import Menu from './pages/Menu'
+import Histoire from './pages/Histoire'
 import Reservation from './pages/Reservation'
-import NotFound    from './pages/NotFound'
-
-/* Wrapper qui remet la page en haut à chaque navigation */
-function AppLayout() {
-  return (
-    <>
-      <ScrollRestoration />
-      <Layout />
-    </>
-  )
-}
+import Mentions from './pages/Mentions'
+import NotFound from './pages/NotFound'
 
 const router = createBrowserRouter([
   {
-    path:    '/',
-    element: <AppLayout />,
+    path: '/',
+    element: <Layout />,
     children: [
-      { index: true,          element: <Home /> },
-      { path: 'menu',         element: <Menu /> },
-      { path: 'histoire',     element: <Histoire /> },
-      { path: 'galerie',      element: <Galerie /> },
-      { path: 'reservation',  element: <Reservation /> },
-      /* Pages légales légères — on redirige vers l'accueil pour l'instant */
-      { path: 'mentions-legales', element: <NotFound /> },
-      { path: 'confidentialite',  element: <NotFound /> },
-      { path: 'cookies',          element: <NotFound /> },
-      /* Catch-all */
-      { path: '*',            element: <NotFound /> },
+      { index: true, element: <Home /> },
+      { path: 'menu', element: <Menu /> },
+      { path: 'histoire', element: <Histoire /> },
+      { path: 'galerie', element: <Navigate to="/histoire" replace /> },
+      { path: 'reservation', element: <Reservation /> },
+      { path: 'mentions-legales', element: <Mentions /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ])

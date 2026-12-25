@@ -1,15 +1,72 @@
-import { Outlet } from 'react-router-dom'
-import Navbar from './Navbar'
-import Footer from './Footer'
+import { useState } from 'react'
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router-dom'
+import { Menu as MenuIcon, X } from 'lucide-react'
+import { HORAIRES } from '../data'
+
+const LIENS = [
+  ['/menu', 'La carte'],
+  ['/histoire', 'L’histoire'],
+]
+
+function Header() {
+  const [ouvert, setOuvert] = useState(false)
+  const fermer = () => setOuvert(false)
+  return (
+    <header className="header">
+      <div className="wrap header-in">
+        <Link to="/" className="logo" onClick={fermer}>Ember</Link>
+        <button
+          className="burger"
+          aria-expanded={ouvert}
+          aria-controls="nav"
+          aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'}
+          onClick={() => setOuvert(!ouvert)}
+        >
+          {ouvert ? <X /> : <MenuIcon />}
+        </button>
+        <nav id="nav" className={ouvert ? 'nav open' : 'nav'}>
+          {LIENS.map(([to, label]) => (
+            <NavLink key={to} to={to} onClick={fermer}>{label}</NavLink>
+          ))}
+          <Link to="/reservation" className="btn" onClick={fermer}>Réserver</Link>
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap footer-in">
+        <p className="footer-mark" aria-hidden="true">Ember</p>
+        <dl className="hours">
+          {HORAIRES.map(([j, h]) => (
+            <div key={j}><dt>{j}</dt><dd>{h}</dd></div>
+          ))}
+        </dl>
+        <address>
+          Bordeaux<br />
+          <a href="tel:+33500000000">05 00 00 00 00</a>
+        </address>
+      </div>
+      <div className="wrap footer-legal">
+        <span>Restaurant fictif, projet de portfolio</span>
+        <Link to="/mentions-legales">Mentions légales</Link>
+        <a href="https://pedro-akpaoka.vercel.app">Voir le portfolio</a>
+      </div>
+    </footer>
+  )
+}
 
 export default function Layout() {
   return (
-    <div className="min-h-screen flex flex-col bg-black">
-      <Navbar />
-      <main className="flex-1 pt-16">
-        <Outlet />
-      </main>
+    <>
+      <ScrollRestoration />
+      <a className="skip" href="#contenu">Aller au contenu</a>
+      <Header />
+      <main id="contenu"><Outlet /></main>
       <Footer />
-    </div>
+    </>
   )
 }
