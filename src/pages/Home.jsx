@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom'
+import Braises from '../components/Braises'
+import Photo from '../components/Photo'
 import Plats from '../components/Plats'
 import { CARTE } from '../data'
-import hero from '../assets/hero.jpg'
-import chef from '../assets/chef.jpg'
-import cocktail from '../assets/cocktail.jpg'
-import salle from '../assets/interior.jpg'
 
 const NUIT = [
   ['19 h', 'On allume', 'Le chêne prend pendant que la salle se remplit.'],
@@ -18,9 +16,10 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <img src={hero} alt="Pièce de bœuf sur la grille, au milieu des flammes" fetchPriority="high" />
+        <Photo nom="hero" sizes="(min-width: 861px) 100vw, 200vw" alt="Pièce de bœuf sur la grille, au milieu des flammes" prioritaire />
+        <Braises />
         <div className="wrap hero-in">
-          <h1>Cuisine<br />du feu</h1>
+          <h1><span className="ligne"><span>Cuisine</span></span> <span className="ligne"><span>du feu</span></span></h1>
           <div className="hero-side">
             <p>Viandes fumées, légumes brûlés et cocktails sous cloche. Tout passe par le bois, à Bordeaux depuis 2019.</p>
             <div className="actions">
@@ -34,7 +33,7 @@ export default function Home() {
       <section className="nuit">
         <div className="wrap">
           <h2>Le brisket passe<br />la nuit au fumoir</h2>
-          <ol>
+          <ol data-anim>
             {NUIT.map(([h, t, d]) => (
               <li key={h}>
                 <time>{h}</time>
@@ -58,7 +57,7 @@ export default function Home() {
       </section>
 
       <section className="esprit">
-        <img src={chef} alt="Alex, le chef, devant la grille" loading="lazy" />
+        <Photo nom="chef" alt="Alex, le chef, devant la grille" sizes="(min-width: 861px) 50vw, 100vw" data-anim />
         <div className="esprit-txt">
           <h2>Pas de chichi. Juste le feu.</h2>
           <p>Pas de sous-vide, pas de siphon. Si on ne peut pas l’expliquer à notre grand-mère, on ne le fait pas. Chêne pour les viandes, hêtre pour les légumes, cerisier pour les cocktails.</p>
@@ -72,8 +71,8 @@ export default function Home() {
           <h2>Au bar, ça fume aussi</h2>
           <p>Douze cocktails signés Léa, tous passés par la flamme ou la cloche. Dernière commande à 22&nbsp;h&nbsp;30.</p>
         </div>
-        <img src={cocktail} alt="Cocktail à l’orange sous une cloche pleine de fumée" loading="lazy" />
-        <img src={salle} alt="La salle un soir de service" loading="lazy" className="bar-salle" />
+        <Photo nom="cocktail" alt="Cocktail à l’orange sous une cloche pleine de fumée" sizes="(min-width: 861px) 30vw, 100vw" />
+        <Photo nom="interior" alt="La salle un soir de service" sizes="(min-width: 861px) 40vw, 100vw" className="bar-salle" />
       </section>
 
       <section className="appel">

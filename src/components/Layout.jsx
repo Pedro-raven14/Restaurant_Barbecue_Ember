@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router-dom'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { Menu as MenuIcon, X } from 'lucide-react'
 import { HORAIRES } from '../data'
+import { useApparition } from '../useApparition'
 
 const LIENS = [
   ['/menu', 'La carte'],
@@ -60,6 +61,7 @@ function Footer() {
 }
 
 export default function Layout() {
+  useApparition(useLocation().pathname)
   return (
     <>
       <ScrollRestoration />

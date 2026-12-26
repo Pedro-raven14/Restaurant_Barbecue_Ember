@@ -1,21 +1,20 @@
 import { Link } from 'react-router-dom'
+import Photo from '../components/Photo'
 import { HISTOIRE } from '../data'
-import salle from '../assets/interior.jpg'
-import chef from '../assets/chef.jpg'
 
 export default function Histoire() {
   return (
     <>
       <title>L’histoire, Ember</title>
       <section className="hero hero-court">
-        <img src={salle} alt="La salle d’Ember, briques et lumières basses" />
+        <Photo nom="interior" alt="La salle d’Ember, briques et lumières basses" prioritaire />
         <div className="wrap hero-in"><h1>Une chaudronnerie,<br />puis un feu</h1></div>
       </section>
       <section className="wrap recit">
-        <img src={chef} alt="Alex au travail devant les flammes" loading="lazy" />
+        <Photo nom="chef" alt="Alex au travail devant les flammes" sizes="(min-width: 861px) 40vw, 100vw" />
         <ol>
           {HISTOIRE.map(([an, t, d]) => (
-            <li key={an}>
+            <li key={an} data-anim>
               <time>{an}</time>
               <div><h2>{t}</h2><p>{d}</p></div>
             </li>
