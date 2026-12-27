@@ -20,3 +20,25 @@
   font-display: swap;
   src: url(./assets/fonts/instrument-sans-400-600.woff2) format('woff2');
 }
+
+/* Polices de secours, ajustées pour occuper la même place : le texte ne bouge pas quand la vraie arrive. */
+@font-face {
+  font-family: 'Big Shoulders Display Repli';
+  font-style: normal;
+  font-weight: 700 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 68.84%;
+  ascent-override: 142.36%;
+  descent-override: 30.51%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Sans Repli';
+  font-style: normal;
+  font-weight: 400 600;
+  src: local('Arial'), local('ArialMT'), local('Roboto');
+  size-adjust: 100.55%;
+  ascent-override: 96.47%;
+  descent-override: 24.86%;
+  line-gap-override: 0%;
+}

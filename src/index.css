@@ -7,8 +7,8 @@
   --braise: #ff5a1f;
   --cendre: #e6e0d8;
   --fumee: #b3a79c;
-  --titre: 'Big Shoulders Display', Impact, sans-serif;
-  --texte: 'Instrument Sans', system-ui, sans-serif;
+  --titre: 'Big Shoulders Display', 'Big Shoulders Display Repli', Impact, sans-serif;
+  --texte: 'Instrument Sans', 'Instrument Sans Repli', system-ui, sans-serif;
 }
 
 @layer base {
@@ -44,11 +44,12 @@
   .nav a:not(.btn):hover, .nav a.active { color: var(--braise); }
   .nav .btn { padding: .6rem 1.15rem; }
   .burger { display: none; padding: .6rem; margin-right: -.6rem; }
+  button svg { pointer-events: none; }
 
   /* Héros */
   .hero { position: relative; min-height: min(calc(100svh - 4.5rem), 54rem); display: flex; align-items: flex-end; overflow: hidden; }
   .photo { display: block; overflow: hidden; background: var(--charbon); }
-  .photo img { height: 100%; object-position: inherit; }
+  .photo img { height: 100%; object-position: var(--cadrage, 50% 50%); background: var(--cadrage, 50% 50%) / cover no-repeat; }
   .ligne { display: block; overflow: hidden; }
   .ligne > span { display: block; }
   .hero > .photo { position: absolute; inset: 0; }
@@ -88,7 +89,7 @@
   .prix { font: 900 clamp(1.75rem, 3vw, 2.35rem)/1 var(--titre); white-space: nowrap; }
 
   .esprit { display: grid; grid-template-columns: 1fr 1fr; background: var(--charbon); }
-  .esprit .photo { height: 100%; max-height: 50rem; object-position: 50% 30%; }
+  .esprit .photo { height: 100%; max-height: 50rem; --cadrage: 50% 30%; }
   .esprit-txt { align-self: center; padding: 5rem clamp(1.25rem, 6vw, 6rem); }
   .esprit-txt p { font-size: 1.15rem; margin-top: 1.75rem; max-width: 32rem; }
   .esprit-txt .signe { color: var(--braise); font-weight: 600; margin-bottom: 1.5rem; }

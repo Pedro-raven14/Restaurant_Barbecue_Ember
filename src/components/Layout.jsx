@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { Menu as MenuIcon, X } from 'lucide-react'
 import { HORAIRES } from '../data'
+import { immediat } from '../immediat'
 import { useApparition } from '../useApparition'
+import { usePrechargement } from '../usePrechargement'
 
 const LIENS = [
   ['/menu', 'La carte'],
@@ -21,7 +23,7 @@ function Header() {
           aria-expanded={ouvert}
           aria-controls="nav"
           aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'}
-          onClick={() => setOuvert(!ouvert)}
+          {...immediat(() => setOuvert((o) => !o))}
         >
           {ouvert ? <X /> : <MenuIcon />}
         </button>
@@ -62,6 +64,7 @@ function Footer() {
 
 export default function Layout() {
   useApparition(useLocation().pathname)
+  usePrechargement()
   return (
     <>
       <ScrollRestoration />

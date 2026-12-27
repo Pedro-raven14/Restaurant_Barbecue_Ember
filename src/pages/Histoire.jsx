@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom'
 import Photo from '../components/Photo'
 import { HISTOIRE } from '../data'
+import { SIZES } from '../sizes'
 
 export default function Histoire() {
   return (
     <>
       <title>L’histoire, Ember</title>
       <section className="hero hero-court">
-        <Photo nom="interior" alt="La salle d’Ember, briques et lumières basses" prioritaire />
+        <Photo nom="interior" alt="La salle d’Ember, briques et lumières basses" sizes={SIZES.histoire} prioritaire />
         <div className="wrap hero-in"><h1>Une chaudronnerie,<br />puis un feu</h1></div>
       </section>
       <section className="wrap recit">
-        <Photo nom="chef" alt="Alex au travail devant les flammes" sizes="(min-width: 861px) 40vw, 100vw" />
+        <Photo nom="chef" alt="Alex au travail devant les flammes" sizes={SIZES.chefHistoire} />
         <ol>
           {HISTOIRE.map(([an, t, d]) => (
             <li key={an} data-anim>
