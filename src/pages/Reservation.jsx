@@ -8,6 +8,7 @@ const isoLocal = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).to
 export default function Reservation() {
   const [date, setDate] = useState('')
   const [recap, setRecap] = useState(null)
+  const [envoye, setEnvoye] = useState(false)
 
   const jour = date ? new Date(`${date}T12:00`).getDay() : null
   const ferme = jour === 0 || jour === 1
@@ -17,6 +18,7 @@ export default function Reservation() {
     e.preventDefault()
     if (ferme) return
     setRecap(Object.fromEntries(new FormData(e.currentTarget)))
+    setEnvoye(true)
   }
 
   return (
@@ -30,7 +32,7 @@ export default function Reservation() {
           </dl>
           <p className="chapo">Plus de 8 personnes&nbsp;? Appelez-nous au <a href="tel:+33500000000">05 00 00 00 00</a>.</p>
         </div>
-        {recap ? (
+        {envoye ? (
           <div className="form recap" role="status">
             <h2>C’est noté, {recap.nom}</h2>
             <p>
@@ -38,7 +40,7 @@ export default function Reservation() {
               {new Date(`${recap.date}T12:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} à {recap.heure}.
             </p>
             <p className="note">Site de démonstration : aucune donnée n’a été envoyée.</p>
-            <button className="btn btn-noir" onClick={() => { setRecap(null); setDate('') }}>Modifier ma demande</button>
+            <button className="btn btn-noir" onClick={() => setEnvoye(false)}>Modifier ma demande</button>
           </div>
         ) : (
           <form className="form" onSubmit={envoyer}>
@@ -47,15 +49,15 @@ export default function Reservation() {
             </label>
             <p id="ferme" className="erreur plein" role="alert">{ferme && 'Nous sommes fermés le dimanche et le lundi. Choisissez un autre jour.'}</p>
             <label>Heure
-              <select name="heure" required>{heures.map((h) => <option key={h}>{h}</option>)}</select>
+              <select name="heure" required defaultValue={recap?.heure}>{heures.map((h) => <option key={h}>{h}</option>)}</select>
             </label>
             <label>Personnes
-              <select name="personnes" defaultValue="2">{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <option key={n}>{n}</option>)}</select>
+              <select name="personnes" defaultValue={recap?.personnes ?? '2'}>{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <option key={n}>{n}</option>)}</select>
             </label>
-            <label className="plein">Nom<input name="nom" required autoComplete="name" /></label>
-            <label>E-mail<input type="email" name="email" required autoComplete="email" /></label>
-            <label>Téléphone<input type="tel" name="telephone" autoComplete="tel" /></label>
-            <label className="plein">Un mot pour nous (facultatif)<textarea name="message" rows="3" /></label>
+            <label className="plein">Nom<input name="nom" required defaultValue={recap?.nom} autoComplete="name" /></label>
+            <label>E-mail<input type="email" name="email" required defaultValue={recap?.email} autoComplete="email" /></label>
+            <label>Téléphone<input type="tel" name="telephone" defaultValue={recap?.telephone} autoComplete="tel" /></label>
+            <label className="plein">Un mot pour nous (facultatif)<textarea name="message" rows="3" defaultValue={recap?.message} /></label>
             <button className="btn plein">Réserver</button>
           </form>
         )}
