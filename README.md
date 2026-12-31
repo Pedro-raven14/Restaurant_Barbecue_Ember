@@ -2,7 +2,7 @@
 
 Site vitrine d'un restaurant de cuisine au feu de bois à Bordeaux.
 
-https://sites-vitrines-restaurant-ember.vercel.app
+https://demo-ember.pages.dev
 
 > Site fictif, réalisé pour mon portfolio.
 
